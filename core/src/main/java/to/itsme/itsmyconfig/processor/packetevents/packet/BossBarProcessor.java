@@ -19,7 +19,6 @@ public class BossBarProcessor implements PEventsProcessor {
 
     @Override
     public void process(final PacketSendEvent event) {
-        PacketUtil.startDebug(this);
         if (!PacketUtil.mayNeedProcessing(event)) {
             return;
         }
@@ -28,6 +27,7 @@ public class BossBarProcessor implements PEventsProcessor {
             return;
         }
 
+        PacketUtil.startDebug(this);
         final Component result = PacketUtil.processComponent(event.getPlayer(), wrapper.getTitle());
         if (result == null) {
             return;
